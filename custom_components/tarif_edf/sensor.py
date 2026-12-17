@@ -100,10 +100,10 @@ class TarifEdfSensor(CoordinatorEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         """Return the state attributes."""
-        return {
-            'updated_at': self.coordinator.last_update_success_time,
-            'unit_of_measurement': self._attr_unit_of_measurement,
-        }
+        attributes = {'updated_at': self.coordinator.last_update_success_time}
+        if self._attr_unit_of_measurement is not None:
+            attributes['unit_of_measurement'] = self._attr_unit_of_measurement
+        return attributes
 
     @property
     def available(self) -> bool:
